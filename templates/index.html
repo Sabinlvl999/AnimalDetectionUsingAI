@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>YOLO Animal Detection</title>
+    <link href="../static/index.css" rel="stylesheet">
+    
+</head>
+<body>
+
+<div class="container">
+    <h2>🐾Animal Detection</h2>
+
+    <input type="file" id="imageInput" accept="image/*">
+    <button onclick="uploadImage()">Detect</button>
+
+    <img id="preview" style="display:none;" />
+
+    <div class="result" id="result" style="display:none;"></div>
+</div>
+
+<script>
+    const imageInput = document.getElementById("imageInput");
+    const preview = document.getElementById("preview");
+    const resultDiv = document.getElementById("result");
+
+    imageInput.addEventListener("change", function () {
+        const file = this.files[0];
+        if (file) {
+            preview.style.display = "block";
+            preview.src = URL.createObjectURL(file);
+        }
+    });
+
+    async function uploadImage() {
+        const file = imageInput.files[0];
+
+        if (!file) {
+            alert("Please select an image");
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("image", file);
+
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = "⏳ Detecting...";
+
+        try {
+            const response = await fetch("/predict", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (data.error) {
+                resultDiv.innerHTML = "❌ " + data.error;
+                return;
+            }
+
+            let html = `
+                <h3>Result</h3>
+                <p><strong>Object:</strong> ${data.name}</p>
+                <p>
+                    <strong>Confidence:</strong> ${data.confidence_percentage}
+                    <span class="badge ${data.confidence_level}">
+                        ${data.confidence_level}
+                    </span>
+                </p>
+                <p>${data.description}</p>
+            `;
+
+            if (data.detections && data.detections.length > 0) {
+                html += "<h4>All Detections:</h4><ul>";
+
+                data.detections.forEach(d => {
+                    html += `<li>${d.name} - ${d.confidence_percentage}</li>`;
+                });
+
+                html += "</ul>";
+            }
+
+            resultDiv.innerHTML = html;
+
+        } catch (err) {
+            resultDiv.innerHTML = "❌ Error connecting to server";
+        }
+    }
+</script>
+
+</body>
+</html>

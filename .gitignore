@@ -1,0 +1,6 @@
+dataset/
+uploads/
+runs/
+venv/
+__pycache__/
+*.pt
