@@ -1,0 +1,136 @@
+body{
+
+    margin:0;
+    padding:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+    background:#0f172a;
+    color:white;
+
+}
+
+header{
+
+    height:70px;
+    padding:0 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+}
+
+header a{
+
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+
+}
+
+.container{
+
+    flex:1;
+
+    display:grid;
+
+    grid-template-columns:330px 1fr;
+
+    gap:20px;
+
+    padding:20px;
+
+    overflow:hidden;
+}
+
+.panel{
+
+    background:#1e293b;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    overflow-y:auto;
+
+}
+
+.panel h2{
+
+    margin-top:0;
+
+}
+
+#animalList{
+
+    line-height:35px;
+
+    font-size:20px;
+
+}
+
+#totalCount{
+
+    color:#4ade80;
+
+    font-size:50px;
+
+}
+
+.videoPanel{
+
+    display:flex;
+
+    flex-direction:column;
+
+    overflow:hidden;
+
+
+}
+
+.videoPanel img{
+
+    width:100%;
+
+    height:calc(100vh - 180px);
+
+    object-fit:contain;
+
+    border-radius:15px;
+
+}
+
+.buttons{
+
+    margin-top:20px;
+
+    display:flex;
+
+    gap:20px;
+
+}
+
+button{
+
+    border:none;
+
+    padding:15px 30px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+button:hover{
+
+    opacity:.9;
+
+}

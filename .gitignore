@@ -1,6 +1,53 @@
-dataset/
-uploads/
-runs/
-venv/
+# Python
 __pycache__/
-*.pt
+*.py[cod]
+
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# VS Code
+.vscode/
+.idea/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+
+# Flask
+instance/
+
+# Uploads
+uploads/*
+!uploads/.gitkeep
+
+# Generated Images
+static/detected/*
+!static/detected/.gitkeep
+
+static/snapshots/*
+!static/snapshots/.gitkeep
+
+# Training Output
+runs/
+
+# Datasets
+dataset/
+dataset_v2/
+
+# History
+history/
+
+# Pretrained YOLO models
+yolo*.pt
+
+# Logs
+*.log
+
+# Cache
+.pytest_cache/
+.mypy_cache/

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Live Animal Detection</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/live.css') }}">
+
+</head>
+<body>
+
+<header>
+
+<a href="/">← Back</a>
+
+<h1>Live Animal Detection</h1>
+
+</header>
+
+
+<div class="container">
+
+    <!-- LEFT PANEL -->
+
+    <div class="panel">
+
+        <h2>Animals Detected</h2>
+
+        <div id="animalList">
+
+            Loading...
+
+        </div>
+
+        <hr>
+
+        <h3>Total Animals</h3>
+
+        <h1 id="totalCount">0</h1>
+
+        <button id="resetBtn">
+            Reset Count
+        </button>
+
+    </div>
+
+
+
+    <!-- RIGHT PANEL -->
+
+    <div class="videoPanel">
+
+        <img id="videoFeed"
+             src="/video_feed">
+
+        <div class="buttons">
+
+            <button id="captureBtn">
+
+                Capture
+
+            </button>
+
+            <button id="cameraBtn">
+
+                Camera OFF
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/live.js') }}"></script>
+
+</body>
+</html>

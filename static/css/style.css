@@ -1,0 +1,419 @@
+/* ===========================
+   Google Font
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:#fff;
+    min-height:100vh;
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+
+nav{
+    width:100%;
+    height:80px;
+    background:#111827;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 60px;
+    box-shadow:0 5px 20px rgba(0,0,0,.35);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo img{
+    width:55px;
+    height:55px;
+}
+
+.logo h2{
+    font-size:24px;
+}
+
+.logo p{
+    color:#cbd5e1;
+    font-size:14px;
+}
+
+.nav-btn{
+    background:#10b981;
+    color:white;
+    border:none;
+    padding:12px 24px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:15px;
+    transition:.3s;
+}
+
+.nav-btn:hover{
+    background:#059669;
+    transform:translateY(-2px);
+}
+
+/* ===========================
+   HERO
+=========================== */
+
+.hero{
+    text-align:center;
+    padding:15px 20px;
+}
+
+.hero h1{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    color:#cbd5e1;
+    font-size:18px;
+}
+
+/* ===========================
+   MAIN
+=========================== */
+
+.main-container{
+
+    width:95%;
+    max-width:1500px;
+    margin:20px auto;
+
+    display:grid;
+    grid-template-columns:360px 1fr;
+    gap:25px;
+    align-items:start;
+}
+
+/* ===========================
+   CARD
+=========================== */
+
+.card{
+    background:#1e293b;
+    border-radius:20px;
+    padding:22px;
+    box-shadow:0 15px 30px rgba(0,0,0,.35);
+}
+
+.card h2{
+
+    margin-bottom:25px;
+
+}
+
+/* ===========================
+   IMAGE
+=========================== */
+
+.image-box{
+    width:100%;
+    height:300px;
+    border:3px dashed #334155;
+    border-radius:18px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    margin-bottom:25px;
+    background:#0f172a;
+}
+
+.image-box img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:contain;
+
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.button-group{
+
+    display:flex;
+
+    gap:20px;
+
+}
+
+.button-group button{
+
+    flex:1;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+.button-group button:first-child{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+.button-group button:first-child:hover{
+
+    background:#1d4ed8;
+
+}
+
+.detect-btn{
+
+    background:#10b981;
+
+    color:white;
+
+}
+
+.detect-btn:hover{
+
+    background:#059669;
+
+}
+
+/* ===========================
+   RESULT
+=========================== */
+
+.result-item{
+
+    margin-bottom:22px;
+
+}
+
+.result-item span{
+
+    color:#94a3b8;
+
+}
+
+.result-item strong{
+
+    font-size:22px;
+
+    display:block;
+
+    margin-top:5px;
+
+}
+
+.result-item p{
+
+    margin-top:8px;
+
+    color:#e2e8f0;
+
+}
+
+/* ===========================
+   BADGES
+=========================== */
+
+.badge{
+
+    display:inline-block;
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    margin-top:8px;
+
+    color:white;
+
+    font-weight:bold;
+
+    background:gray;
+
+}
+
+.High{
+
+    background:#16a34a;
+
+}
+
+.Medium{
+
+    background:#eab308;
+
+    color:black;
+
+}
+
+.Low{
+
+    background:#dc2626;
+
+}
+
+/* ===========================
+   DETECTION LIST
+=========================== */
+
+#detectionsList{
+
+    margin-top:20px;
+
+    padding-left:22px;
+
+}
+
+#detectionsList li{
+
+    margin-bottom:10px;
+
+}
+
+/* ===========================
+   LOADING
+=========================== */
+
+.loading{
+
+    display:none;
+
+    text-align:center;
+
+    margin:40px 0;
+
+}
+
+.spinner{
+
+    width:65px;
+
+    height:65px;
+
+    border:7px solid #334155;
+
+    border-top:7px solid #10b981;
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+
+    margin:auto;
+
+}
+
+@keyframes spin{
+
+    100%{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+.loading p{
+
+    margin-top:18px;
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer{
+
+    text-align:center;
+    padding:10px;
+    color:#94a3b8;
+    font-size:14px;
+
+}
+
+
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:950px){
+
+.main-container{
+
+grid-template-columns:1fr;
+
+}
+
+nav{
+padding:20px;
+height: 70px;;
+flex-direction:column;
+gap:15px;
+
+}
+
+.hero h1{
+
+font-size:30px;
+
+}
+
+.image-box{
+
+height:300px;
+
+}
+
+.button-group{
+
+flex-direction:column;
+
+}
+
+}
+
+
+.live-container{
+    width:90%;
+    margin:40px auto;
+    display:flex;
+    justify-content:center;
+}
+
+.live-feed{
+    width:900px;
+    border-radius:15px;
+    border:4px solid #10b981;
+    box-shadow:0 0 20px rgba(0,0,0,.4);
+}
+
